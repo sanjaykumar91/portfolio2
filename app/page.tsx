@@ -1,65 +1,125 @@
+import Link from "next/link";
 import Image from "next/image";
+import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="py-24 px-6 max-w-7xl mx-auto text-white">
+
+      {/* MAIN TITLE */}
+      <section className="text-center mb-20">
+        <h1 className="text-6xl font-extrabold mb-6 
+                       bg-gradient-to-r from-cyan-300 via-blue-500 to-purple-500 
+                       bg-clip-text text-transparent
+                       drop-shadow-[0_0_25px_rgba(56,189,248,0.45)]
+                       tracking-tight">
+          Welcome to My Portfolio
+        </h1>
+
+        <p className="text-2xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
+          Junior Full-Stack Developer skilled in{" "}
+          <span className="text-blue-400 font-semibold">C++</span>,{" "}
+          <span className="text-yellow-400 font-semibold">Java</span> and 
+          modern frameworks — I craft fast, scalable & elegant apps.
+        </p>
+      </section>
+
+      {/* PROFILE IMAGE */}
+      <div className="flex justify-center mb-16">
+        <div className="p-1.5 rounded-full 
+                        bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600
+                        shadow-[0_0_40px_rgba(56,189,248,0.4)]">
+          <Image
+            src="/images/sanjaykumar.jpg"
+            alt="Profile"
+            width={300}
+            height={300}
+            className="rounded-full object-cover 
+                       shadow-[0_0_35px_rgba(56,189,248,0.45)] 
+                       hover:scale-105 transition-transform"
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </div>
+
+      {/* SOCIAL ICONS */}
+      <div className="flex items-center justify-center gap-10 text-4xl mb-14">
+        <a href="mailto:sasanjay390@gmail.com" className="hover:text-cyan-400 transition-all">
+          <FaEnvelope />
+        </a>
+        <a href="https://github.com" className="hover:text-cyan-400 transition-all">
+          <FaGithub />
+        </a>
+        <a href="https://linkedin.com" className="hover:text-cyan-400 transition-all">
+          <FaLinkedin />
+        </a>
+      </div>
+
+      {/* ACTION BUTTONS */}
+      <div className="flex justify-center gap-8 mb-20">
+        <Link
+          href="/projects"
+          className="px-10 py-4 rounded-2xl text-black font-bold text-lg
+                     bg-gradient-to-r from-cyan-300 to-cyan-500
+                     hover:scale-105 shadow-[0_0_25px_rgba(56,189,248,0.4)]
+                     transition-all"
+        >
+          View Projects
+        </Link>
+
+        <a
+          href="/resume.pdf"
+          className="px-10 py-4 rounded-2xl text-white font-bold text-lg
+                     border border-cyan-400/60 bg-white/5
+                     hover:bg-cyan-400 hover:text-black hover:scale-105
+                     shadow-[0_0_25px_rgba(56,189,248,0.3)]
+                     backdrop-blur-xl transition-all"
+        >
+          Download Resume
+        </a>
+      </div>
+
+      {/* WHAT I DO */}
+      <section className="max-w-4xl mx-auto mb-20
+                          bg-white/5 border border-white/10 rounded-3xl 
+                          backdrop-blur-xl p-12
+                          shadow-[0_0_30px_rgba(56,189,248,0.25)]
+                          hover:shadow-[0_0_40px_rgba(56,189,248,0.35)]
+                          transition-all">
+        <h2 className="text-4xl font-bold text-cyan-300 mb-5">What I Do</h2>
+        <p className="text-gray-300 text-lg leading-relaxed">
+          I specialize in building modern, responsive digital experiences.
+          From front-end UI/UX to backend API engineering — I create clean,
+          scalable and secure applications with high attention to detail.
+        </p>
+      </section>
+
+      {/* TECH STACK */}
+      <h2 className="text-4xl font-bold text-cyan-300 text-center mb-10">
+        Tech Stack
+      </h2>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mx-auto max-w-4xl">
+        {[
+          "C++ (OOP, STL)",
+          "Java / Spring Boot",
+          "Next.js & React.js",
+          "MySQL Databases",
+          "REST API Development",
+          "Git & GitHub",
+        ].map((tech, i) => (
+          <div
+            key={i}
+            className="p-7 rounded-2xl bg-white/5 border border-white/10
+                       backdrop-blur-xl shadow-[0_0_25px_rgba(56,189,248,0.2)]
+                       hover:shadow-[0_0_35px_rgba(56,189,248,0.4)]
+                       hover:scale-105 transition-all text-lg 
+                       font-medium text-gray-200"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            {tech}
+          </div>
+        ))}
+      </div>
+
+    </main>
   );
 }
